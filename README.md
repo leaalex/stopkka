@@ -6,11 +6,11 @@
 
 ## Скачать
 
-Версия 0.1.0 для Mac с процессором Apple Silicon:
+Версия 0.1.1 для Mac с процессором Apple Silicon:
 
-[Stopka_0.1.0_aarch64.dmg](https://github.com/leaalex/stopkka/releases/download/v0.1.0/Stopka_0.1.0_aarch64.dmg)
+[Stopka_0.1.1_aarch64.dmg](https://github.com/leaalex/stopkka/releases/download/v0.1.1/Stopka_0.1.1_aarch64.dmg)
 
-[Все файлы релиза](https://github.com/leaalex/stopkka/releases/tag/v0.1.0)
+[Все файлы релиза](https://github.com/leaalex/stopkka/releases/tag/v0.1.1)
 
 Сборка не нотаризована Apple. При первом запуске открой приложение правой кнопкой и выбери «Открыть».
 

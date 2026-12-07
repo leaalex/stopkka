@@ -310,11 +310,13 @@ fn open_site(app: &AppHandle, entry: &AppEntry) -> Result<(), String> {
         .parse()
         .map_err(|_| "Некорректный адрес".to_string())?;
     let window = with_policies(
-        WebviewWindowBuilder::new(app, &entry.id, WebviewUrl::External(url))
-            .title(&entry.name)
-            .inner_size(entry.width, entry.height)
-            .resizable(true)
-            .user_agent(CHROME_UA),
+        with_loader(
+            WebviewWindowBuilder::new(app, &entry.id, WebviewUrl::External(url))
+                .title(&entry.name)
+                .inner_size(entry.width, entry.height)
+                .resizable(true)
+                .user_agent(CHROME_UA),
+        ),
         app.clone(),
         hosts_for(entry)?,
         entry.name.clone(),
@@ -325,6 +327,17 @@ fn open_site(app: &AppHandle, entry: &AppEntry) -> Result<(), String> {
     bind_site_close(&window, app.clone(), entry.id.clone());
     window.set_zoom(entry.zoom).map_err(|err| err.to_string())?;
     Ok(())
+}
+
+fn with_loader<'a, M>(
+    builder: WebviewWindowBuilder<'a, tauri::Wry, M>,
+) -> WebviewWindowBuilder<'a, tauri::Wry, M>
+where
+    M: Manager<tauri::Wry> + 'static,
+{
+    builder
+        .background_color(tauri::utils::config::Color(28, 28, 30, 255))
+        .initialization_script(include_str!("loader.js"))
 }
 
 fn with_policies<'a, M>(
@@ -379,9 +392,11 @@ fn on_new_window(
 
     let label = format!("popup-{}", POPUP_SEQ.fetch_add(1, Ordering::Relaxed));
     let builder = with_policies(
-        WebviewWindowBuilder::new(app, &label, WebviewUrl::External(blank_url()))
-            .window_features(features)
-            .title(title),
+        with_loader(
+            WebviewWindowBuilder::new(app, &label, WebviewUrl::External(blank_url()))
+                .window_features(features)
+                .title(title),
+        ),
         app.clone(),
         hosts.to_vec(),
         title.to_string(),
