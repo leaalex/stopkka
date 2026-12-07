@@ -1,7 +1,26 @@
-# Tauri + Vanilla
+# Стопка
 
-This template should help get you started developing with Tauri in vanilla HTML, CSS and Javascript.
+Лаунчер сайтов для Mac. Каждый сайт открывается своим окном и своей иконкой в Dock, а не вкладкой в браузере.
 
-## Recommended IDE Setup
+Список приложений, размер окна и вход хранятся на этом компьютере.
 
-- [VS Code](https://code.visualstudio.com/) + [Tauri](https://marketplace.visualstudio.com/items?itemName=tauri-apps.tauri-vscode) + [rust-analyzer](https://marketplace.visualstudio.com/items?itemName=rust-lang.rust-analyzer)
+## Скачать
+
+Версия 0.1.0 для Mac с процессором Apple Silicon:
+
+[Stopka_0.1.0_aarch64.dmg](https://github.com/leaalex/stopkka/releases/download/v0.1.0/Stopka_0.1.0_aarch64.dmg)
+
+[Все файлы релиза](https://github.com/leaalex/stopkka/releases/tag/v0.1.0)
+
+Сборка не нотаризована Apple. При первом запуске открой приложение правой кнопкой и выбери «Открыть».
+
+## Сборка из исходников
+
+Нужны Rust и pnpm.
+
+```bash
+pnpm install
+pnpm tauri build
+```
+
+Готовое приложение появится в `src-tauri/target/release/bundle/macos`.
