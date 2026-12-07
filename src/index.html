@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="/styles.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Стопка</title>
+    <script type="module" src="/main.js" defer></script>
+  </head>
+  <body>
+    <main id="home">
+      <header>
+        <div class="brand">
+          <img src="/launcher.png" alt="" />
+          <h1>Стопка</h1>
+        </div>
+        <button id="add-button" type="button" aria-label="Добавить">+</button>
+      </header>
+      <div id="apps"></div>
+    </main>
+
+    <section id="editor" hidden>
+      <button id="back" type="button" aria-label="Назад"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15.7 4.3a1 1 0 0 1 0 1.4L9.4 12l6.3 6.3a1 1 0 0 1-1.4 1.4l-7-7a1 1 0 0 1 0-1.4l7-7a1 1 0 0 1 1.4 0Z"/></svg></button>
+      <h2 id="editor-title">Настройка</h2>
+      <form id="editor-form">
+        <label>
+          Имя
+          <input name="name" required maxlength="80" />
+        </label>
+        <label>
+          Адрес
+          <input name="url" type="url" required placeholder="https://" />
+        </label>
+        <div class="metrics">
+          <label>
+            Ширина
+            <input name="width" type="number" min="320" max="3840" required />
+          </label>
+          <label>
+            Высота
+            <input name="height" type="number" min="240" max="2160" required />
+          </label>
+          <label>
+            Масштаб
+            <input name="zoom" type="number" min="0.5" max="3" step="0.1" required />
+          </label>
+        </div>
+        <label class="check">
+          <input name="hideOnClose" type="checkbox" />
+          Прятать при закрытии
+        </label>
+        <button type="submit" id="save">Сохранить</button>
+      </form>
+      <div class="danger">
+        <button id="sign-out" type="button">Выйти с сайта</button>
+        <button id="remove" type="button">Удалить</button>
+      </div>
+    </section>
+    <p id="status" role="status"></p>
+  </body>
+</html>
